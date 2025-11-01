@@ -1,0 +1,53 @@
+<header class="demo-header">
+  <div class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <h1 class="logo">Demo App</h1>
+      
+      <!-- Navigation Menu -->
+      <nav class="nav-menu" [class.active]="isMenuOpen">
+        <ul class="nav-list">
+          <li *ngFor="let item of menuItems" class="nav-item">
+            <a (click)="navigateTo(item.route)" class="nav-link">
+              <span class="nav-icon">{{ item.icon }}</span>
+              {{ item.label }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="onSearch()"
+          placeholder="Search..."
+          class="search-input"
+        >
+        <button *ngIf="searchQuery" (click)="clearSearch()" class="clear-btn">×</button>
+        <button (click)="onSearch()" class="search-btn">🔍</button>
+      </div>
+
+      <!-- User Section -->
+      <div class="user-section">
+        <div class="user-greeting">
+          <span class="greeting">{{ getGreeting() }},</span>
+          <span class="username">{{ currentUser }}</span>
+        </div>
+        <div class="user-actions">
+          <button (click)="openProfile()" class="profile-btn">👤</button>
+          <button (click)="add()" class="add-btn">Add</button>
+          <button (click)="logout()" class="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button (click)="toggleMenu()" class="menu-toggle" [class.active]="isMenuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
